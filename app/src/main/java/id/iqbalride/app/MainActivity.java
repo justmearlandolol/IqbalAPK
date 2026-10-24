@@ -67,7 +67,7 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(webView);
-        if (state == null) webView.loadUrl("https://iqbalride.vercel.app/");
+        if (state == null) webView.loadUrl("https://arena.ai/agent");
         else webView.restoreState(state);
     }
 
