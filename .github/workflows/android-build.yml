@@ -51,10 +51,9 @@ jobs:
           set -e
           if [ $status -ne 0 ]; then
             echo "::error::Gradle build failed (exit $status)."
-            grep -A 25 "What went wrong" build-output.log | while IFS= read -r line; do echo "::error::$line"; done || true
-            grep -A 6 "Execution failed for task" build-output.log | while IFS= read -r line; do echo "::error::$line"; done || true
-            grep "Caused by" build-output.log | head -5 | while IFS= read -r line; do echo "::error::$line"; done || true
-            grep -E "\.java:[0-9]+: error|error: " build-output.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done || true
+            sed 's/\x1b\[[0-9;]*m//g' build-output.log | tr '\t' ' ' > clean.log
+            grep -A 60 "compileDebugJavaWithJavac FAILED" clean.log | while IFS= read -r line; do echo "::error::$line"; done || true
+            grep -iE "error|cannot find|does not exist" clean.log | head -20 | while IFS= read -r line; do echo "::error::$line"; done || true
             exit $status
           fi
           tail -n 20 build-output.log
