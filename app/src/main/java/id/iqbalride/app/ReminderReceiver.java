@@ -27,7 +27,7 @@ public class ReminderReceiver extends BroadcastReceiver {
             onReminderDue(context);
         } else if (Intent.ACTION_BOOT_COMPLETED.equals(action)
                 || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)
-                || Intent.ACTION_TIME_SET.equals(action)
+                || Intent.ACTION_TIME_CHANGED.equals(action)
                 || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
             // System may have dropped alarms — re-arm unconditionally.
             ReminderScheduler.scheduleNext(context, true);
