@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small notification icon: monochrome white silhouette (brand "i" mark).
+     Android requires small icons to be simple white silhouettes on a
+     transparent background — the full-color launcher icon must NOT be used. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="#FFFFFF">
+    <!-- "i" dot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,2.8m-2.3,0a2.3,2.3 0,1 1,4.6 0a2.3,2.3 0,1 1,-4.6 0" />
+    <!-- "i" body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M9.7,8.2h4.6c0.6,0 1.1,0.5 1.1,1.1v9.6c0,0.6 -0.5,1.1 -1.1,1.1H9.7c-0.6,0 -1.1,-0.5 -1.1,-1.1V9.3c0,-0.6 0.5,-1.1 1.1,-1.1z" />
+    <!-- road swoosh -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M2.5,15.2c2.4,3.1 5.6,4.7 9.5,4.7s7.1,-1.6 9.5,-4.7l1.6,1.3c-2.8,3.6 -6.6,5.4 -11.1,5.4s-8.3,-1.8 -11.1,-5.4z" />
+</vector>
